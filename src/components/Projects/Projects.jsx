@@ -5,6 +5,8 @@ import lomdaCover from '../../assets/images/lomda.jpg';
 import lomda2Cover from '../../assets/images/lomda2.jpg';
 import riseCover from '../../assets/images/risePhising.jpg';
 import geniallyCover from '../../assets/images/geniallySafety.jpg';
+import safetySpec from '../../assets/files/safety-spec.pdf'
+
 
 
 import './Projects.css'
@@ -26,7 +28,7 @@ export default function Cards() {
                 tags={['react', 'javascript', 'css', 'figma']}
                 openProject="https://elearning-safety-benatav.web.app/"
                 openGitHub="https://github.com/LihiIsr/safety-benatav"
-                DownloadFile="/safety-spec.pdf"
+                DownloadFile={safetySpec}
               />
                  <Card
                 coverImg={geniallyCover}
