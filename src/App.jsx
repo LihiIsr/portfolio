@@ -38,7 +38,7 @@ export const App = () => {
       </div>
 
       <div  ref={projectsRef} className="projects">
-        <CustomHeader className='custom-header'>Projects</CustomHeader>
+        <CustomHeader className='custom-header'>פרוייקטים</CustomHeader>
         <Projects/>
       
       </div>

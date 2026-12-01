@@ -1,5 +1,13 @@
 import LogoLoop from './LogoLoop';
-import { SiReact, SiVuedotjs, SiTailwindcss, SiFirebase, SiFigma, SiJavascript, SiCss3, SiHtml5, SiGit, SiNextdotjs } from 'react-icons/si';
+import { SiVuedotjs, SiTailwindcss,} from 'react-icons/si'
+  import { FaFigma, FaCss3Alt } from 'react-icons/fa';
+import { IoLogoFirebase } from "react-icons/io5";
+import { FaGitAlt } from "react-icons/fa";
+import { FaHtml5 } from "react-icons/fa";
+import { IoLogoJavascript } from "react-icons/io";
+import { RiNextjsFill } from "react-icons/ri";
+import { FaReact } from "react-icons/fa";
+
 import { useState, useEffect } from 'react';
 
 import storylineLogo from "../../../assets/images/storyline.svg";
@@ -11,9 +19,9 @@ import AiLogo from "../../../assets/images/Ai.png";
 
 
 const techLogos = [
-  { node: <SiReact />, title: "React", href: "https://react.dev" },
+  { node: <FaReact />, title: "React", href: "https://react.dev" },
   { node: <SiVuedotjs />, title: "vue.js", href: "https://vuejs.org/" },
-  { node: <SiFigma />, title: "figma", href: "https://www.figma.com/" },
+  { node: <FaFigma />, title: "figma", href: "https://www.figma.com/" },
   {
     node: (
       <img
@@ -25,7 +33,7 @@ const techLogos = [
     title: "Adobe Illustraitor",
     href: "https://www.adobe.com/il_he/products/illustrator.html"
   },
-  { node: <SiCss3 />, title: "CSS", href: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+  { node: <FaCss3Alt />, title: "CSS", href: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
    {
     node: (
       <img
@@ -37,7 +45,7 @@ const techLogos = [
     title: "Articulate Rise",
     href: "https://articulate.com/360/rise"
   },
-  { node: <SiJavascript />, title: "javascript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+  { node: <IoLogoJavascript />, title: "javascript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
   { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
   {
     node: (
@@ -50,8 +58,8 @@ const techLogos = [
     title: "Articulate Storyline",
     href: "https://articulate.com/360/storyline"
   },
-  { node: <SiHtml5 />, title: "html5", href: "https://en.wikipedia.org/wiki/HTML5" },
-  { node: <SiFirebase />, title: "firebase", href: "https://firebase.google.com/" },
+  { node: <FaHtml5 />, title: "html5", href: "https://en.wikipedia.org/wiki/HTML5" },
+  { node: <IoLogoFirebase />, title: "firebase", href: "https://firebase.google.com/" },
   {
     node: (
       <img
@@ -63,8 +71,8 @@ const techLogos = [
     title: "Genially",
     href: "https://app.genially.com/"
   },
-  { node: <SiNextdotjs />, title: "next.js", href: "https://nextjs.org" },
-  { node: <SiGit />, title: "git", href: "https://git-scm.com/" },
+  { node: <RiNextjsFill />, title: "next.js", href: "https://nextjs.org" },
+  { node: <FaGitAlt />, title: "git", href: "https://git-scm.com/" },
 
 ];
 

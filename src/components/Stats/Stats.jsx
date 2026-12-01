@@ -7,13 +7,14 @@ export default function Stats() {
       from={0}
       to={5}
       duration={1}>
-      happy clients</StatCard>
+     
+     לקוחות מרוצים</StatCard>
 
     <StatCard  
       from={4000}
       to={4200}
       duration={5}>
-      hours of loving what i do</StatCard>
+      שעות בהן אני עושה את מה שאני אוהבת</StatCard>
     </>
   )
 }

@@ -36,17 +36,17 @@ export default function Nav({onAboutClick, onProjectsClick, onContactClick}){
             <div className="navigation">
                <ul className={hamburgerOpen ? "nav-list-open" : ""}>                 
                 <NavItem
-                   text="About"
+                   text="אודות"
                    onChoose={onAboutClick}
                    closeNav={closeNav}
                     />
                    <NavItem
-                    text="Projects"
+                    text="פרוייקטים"
                     onChoose={onProjectsClick}
                     closeNav={closeNav}
                    />
                    <NavItem
-                     text="Contact Me"
+                     text="צרו קשר"
                      onChoose={onContactClick}
                     closeNav={closeNav}
                    />
@@ -59,9 +59,9 @@ export default function Nav({onAboutClick, onProjectsClick, onContactClick}){
             </div>
 
              <div className="logo">
-                    <div className="my-name">Lihi Israeli</div>
+                    <div className="my-name">ליהי ישראלי</div>
                     {/* <div className="frontend-developer">Frontend Developer</div> */}
-                    <div className="frontend-developer">E-Learning Developer</div>
+                    <div className="frontend-developer">מפתחת למידה</div>
 
             </div>
 

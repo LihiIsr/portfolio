@@ -8,11 +8,10 @@ export default function About() {
     <>
         <div className="about">
               <p>
-                Hi! I create interactive e-learning experiences that make complex information engaging, accessible, and easy to understand.
+היי, אני ליהי:) אני מפצחת, מאפיינת ומפתחת חוויות למידה אינטראקטיביות שהופכות מידע מורכב לברור, נגיש ומעניין.
               </p>
               <p>
-                Using tools like Articulate Storyline, Rise and Genially, I develop digital learning solutions that blend thoughtful design with modern development.
-              </p>
+בעזרת כלים כמו Articulate Storyline, Rise ו Genially אני יוצרת פתרונות למידה דיגיטליים שמשלבים עיצוב מחושב ופיתוח עדכני.              </p>
                 {/* <p>
                   Hi! i'm a front-end developer specializing in UI/UX design and interactive web experiences using modern technologies like React and Vue.js.
                 </p>
@@ -20,17 +19,15 @@ export default function About() {
                 I'm focused on clean design, responsive interfaces, and thoughtful user experiences.
                 </p> */}
                 <p className="cookie-text">
-                My adorable kitten, Cookie, appreciates your visit :)
-                </p>
+החתולה המתוקה שלי, קוקי, מעריכה את ביקורכם באתר :)                </p>
 
           <div className='actions'>
             <div className="frame">
-                    <a href="mailto:lihiisr@gmail.com" className="let-s-talk">Let’s Talk!</a>
+                    <a href="mailto:lihiisr@gmail.com" className="let-s-talk">שנדבר?</a>
                   </div>
           
               <a href={myCv} download="ליהי ישראלי- קוח" target='_blank'  className="download-text">
-                download my cv
-              </a>
+להורדת מסמך קוח              </a>
           </div>
         </div>
       

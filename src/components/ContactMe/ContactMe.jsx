@@ -8,11 +8,11 @@ import './contactMe.css'
 export default function ContactMe({className}) {
   return (
       <> 
-        <CustomHeader className='custom-header contact-header'>Let's get in touch!</CustomHeader>
+        <CustomHeader className='custom-header contact-header'>שנשמור על קשר?</CustomHeader>
           <div className='contact-inner'>
             <img className="contact-character" src={seatedCharacterSrc} alt='seated character'/>
               <div className='contact-box'>
-                <p className="characterText">looking forward to hearing from you ;)</p>
+                <p className="characterText">מחכה לשמוע מכם :)</p>
 
                 <div className='contact-icons'>
                   <a href="https://www.linkedin.com/in/israeli-lihi/" target='_blank'   rel="noopener noreferrer">

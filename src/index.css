@@ -1,4 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Unbounded:wght@200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&family=Varela+Round&display=swap');
+
+@font-face {
+  font-family: 'anka';
+  src: url(./assets/fonts/ankaclm-bold-webfont.woff) format('woff');
+  font-weight: normal;
+}
+@font-face {
+  font-family: 'dorian';
+  src: url(/portfolio/src/assets/fonts/Dorian\ CLM\ Book.ttf) format('truetype');
+  font-weight: normal;
+}
+@font-face {
+  font-family: 'dorian-new';
+  src: url(./assets/fonts/dorianclm-book-webfont.woff) format('woff');
+  font-weight: normal;
+}
+@font-face {
+  font-family: 'dana';
+  src: url(./assets/fonts/DanaYadAlefAlefAlef-Normal.woff) format('woff');
+  font-weight: normal;
+}
 
 html {
   color-scheme: light;
@@ -10,6 +32,8 @@ html {
 
 body {
   color-scheme: light;
+    font-family: 'Varela Round', sans-serif;
+
 }
 
 :root {
@@ -29,11 +53,13 @@ body {
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  --main: 'Unbounded', sans-serif;
+  --main: 'anka', sans-serif;
   /* --regular: 'Geist', sans-serif; */
     /* --regular: 'Quicksand', sans-serif; */
-    --regular: "Comfortaa", sans-serif;
+    /* --regular: "Comfortaa", sans-serif; */
 
+    --regular: "varela Round", sans-serif;
+    
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -71,7 +97,7 @@ body {
 
 body {
   margin: 0;
-  font-family: 'Unbounded';
+  /* font-family: 'Unbounded'; */
 }
 
 #root {

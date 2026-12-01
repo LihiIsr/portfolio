@@ -26,21 +26,24 @@
 
 .card-text{
     display: flex;
-    margin-left: 3px;
+    margin-right: 10px;
     text-align: left;
     gap: 10px;
     flex-direction: column;
     flex: 1;
+    direction: rtl;
 }
 
 .card-title{
   font-size: clamp(1.4rem, 2vw, 2rem);
   margin: 10px 0;
+  text-align: center;
 }
 
 .most-recent{
     color: rgba(94, 63, 53, 1);
-    font-weight: bolder;
+    font-family: 'anka';
+    text-align: right;
 }
 
 .tags-container{
@@ -55,14 +58,19 @@
     display: flex;
     gap: 15px;
     font-weight: 500;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    direction: ltr;
 }
 
 .card-action{
     all: unset;
     text-decoration: underline;
-    font-family: var(--main);
+    font-family: var(--regular);
 font-size: clamp(0.875rem, 0.9vw, 1rem);
     text-transform: capitalize;
+        direction: rtl;
+
 }
 
 .card-bottom{

@@ -1,20 +1,21 @@
 
 .about{
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--regular);
-  text-align: left;
-  font-size: 2.3vw;
-  line-height: 1.2;
-  gap: 15px;
-  z-index: 2;
-  width: 50vw;
-  padding-bottom: 2vh;
- padding-top: 2vh;  
- padding-left: 2vw;
-  color: #d7cfc4;
-  color: #f1ebe3;
+position: relative;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--regular);
+    text-align: right;
+    font-size: 2.3vw;
+    line-height: 1.2;
+    gap: 15px;
+    z-index: 2;
+    width: 50vw;
+    padding-bottom: 2vh;
+    padding-top: 2vh;
+    padding-right: 5vw;
+    color: #d7cfc4;
+    color: #f1ebe3;
+    direction: rtl;
 }
 
 .actions{
@@ -43,8 +44,8 @@
 .float-wrapper {
   position: absolute;
   z-index: 5;
-  top: 48%;
-  left: 43%;
+  bottom: -2%;
+  left: 5%;
   animation: floatCircle 5s ease-in-out infinite;
 }
 
@@ -183,7 +184,7 @@
 .cookie{width: 81px;}
 }
 
-@media (max-width: 420px) {
+@media (max-width: 450px) {
   .character{
     width: 44vw !important;
     right: -2vw !important;
@@ -192,6 +193,11 @@
     padding-bottom: 0.5vh !important;
   }
 
-  .cookie{width: 56px;}
+  .cookie{width: 45px;}
+
+  .float-wrapper{
+    left: 1%;
+    bottom: -3%;
+  }
 
 }

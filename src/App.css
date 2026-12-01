@@ -81,7 +81,7 @@
   display: flex;
   gap: 129px;
   height: fit-content;
-  padding-left: 113px;
+  padding-left: 40px;
   width: 947px;
 }
 
@@ -132,7 +132,7 @@
   .projects{
   left: 50%;
   transform: translateX(-50%);
-  padding-left: 0 !important;
+  padding-left: 5vw !important;
  }
 
 }
@@ -157,7 +157,7 @@
 
 }
 
-@media (max-width: 420px) {
+@media (max-width: 450px) {
   .hero{
   min-height: 15vh !important;
 }

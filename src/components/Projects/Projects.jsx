@@ -12,16 +12,31 @@ import './Projects.css'
 export default function Cards() {
   return (
       <div className="cards">
+        <Card
+                coverImg={lomdaCover}
+                className="card-instance"
+                title="לומדת בטיחות (דמו)"
+                text={
+                  <>
+                    לומדת בטיחות ארגונית שפותחה כדמו בשיתוף לקוח, לעובדים חדשים ולרענון.
+                    <br />
+                  כוללת מפה אינטראקטיבית של המבנה, נעילת התקדמות ושמירתה.
+                  </>
+                }
+                tags={['react', 'javascript', 'css', 'figma']}
+                openProject="https://elearning-safety-benatav.web.app/"
+                openGitHub="https://github.com/LihiIsr/safety-benatav"
+                DownloadFile="/safety-spec.pdf"
+              />
                  <Card
                 coverImg={geniallyCover}
                 className="card-instance"
-                title="Micro-Learning module"
+                title="מבקר הבטיחות"
                 text={
                   <>
             
-                  A gamified microlearning experience, created in Genially.
-                  <br/>
-                   designed to improve safety awareness by challenging learners to identify potential hazards and make safer decisions in the workplace.                  </>
+יחידת מיקרולמידה משחקית ב Genially, שבה הלומדים מזהים מפגעים ומקבלים החלטות בטוחות בעבודה.                  <br/>
+                                 </>
                 }
                 mostRecent
                 tags={['genially', 'canva', 'gemini', 'chatGPT']}
@@ -30,12 +45,10 @@ export default function Cards() {
          <Card
                 coverImg={riseCover}
                 className="card-instance"
-                title="Micro-Learning module"
+                title="לדוג את הפיש(ינג)"
                 text={
                   <>
-                   An interactive phishing awareness microlearning module built in Articulate Rise.
-                   <br/>
-                    designed to help learners identify phishing attempts, understand common risks, and develop safer digital habits.
+יחידת מיקרולמידה ב Rise לזיהוי ניסיונות פישינג, הבנת הסיכונים ופיתוח הרגלים דיגיטליים בטוחים.                   <br/>
                   </>
                 }
                 
@@ -45,40 +58,22 @@ export default function Cards() {
          <Card
                 coverImg={lomda2Cover}
                 className="card-instance"
-                title="E-Learning module"
+                title="לומדת נגישות"
                 text={
                   <>
-                    An interactive learning module built in Storyline 360, 
-                    showcasing accessibility barriers through realistic situations.                   
-
+                    לומדה אינטראקטיבית ב Storyline 360 שמציגה חסמי נגישות באמצעות מצבים מציאותיים.
                   </>
                 }
                 
                 tags={['storyline', 'figma','gemini', 'chatGPT', 'claude']}
                 openProject="https://lihiisr.github.io/accessibility-course/story.html"
           />
-          <Card
-                coverImg={lomdaCover}
-                className="card-instance"
-                title="E-Learning platform"
-                text={
-                  <>
-                    an e-learning platform about organization safety, made for and
-                    with a client.
-                    <br />
-                    includes an interactive map of the building with all the info needed
-                    for a new employee.
-                  </>
-                }
-                tags={['react', 'javascript', 'css', 'figma']}
-                openProject="https://elearning-safety-benatav.web.app/"
-                openGitHub="https://github.com/LihiIsr/safety-benatav"
-              />
+          
               <Card 
               coverImg={siteCover} 
               className="card-instance" 
-              title="Brand Site "
-              text='A branded site for the IDF unit "machtzavim", features include a CRUD application with firestore for an admin.'
+              title="אתר תדמית"
+              text='אתר תדמית ליחידת מחצב״ים בצה״ל, הכולל ממשק ניהול למנהל המערכת (יצירה, צפייה, עדכון ומחיקה) מבוסס Firestore.'
               tags={['vue', 'javascript', 'css','firestore', 'crud-application']}
               openProject="https://machtzavim-site.web.app/"
               openGitHub="https://github.com/LihiIsr/machtzavim-site-origin"

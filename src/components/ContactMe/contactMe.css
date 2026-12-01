@@ -18,6 +18,7 @@
   padding-left: 7vw;
   padding-top: 20vh;
   color: black;
+  direction: rtl;
 }
 
 .contact-inner{
@@ -54,6 +55,7 @@
   color:#d7cfc4;
   color: #f1ebe3;
   font-size: 2vw;
+  direction: rtl;
 }
 
 @media (max-width: 1250px){
