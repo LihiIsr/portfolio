@@ -17,6 +17,7 @@
   font-size: clamp(1rem, 3.7vw, 2.25rem);
   padding-left: 7vw;
   padding-top: 20vh;
+  color: black;
 }
 
 .contact-inner{
@@ -88,6 +89,7 @@
 
 .contact-header{
   padding-top: 14vh !important;
+  color: black !important;
 }
 
   .contact-icon{

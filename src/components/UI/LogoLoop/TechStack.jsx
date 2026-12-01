@@ -5,6 +5,8 @@ import { useState, useEffect } from 'react';
 import storylineLogo from "../../../assets/images/storyline.svg";
 import riseLogo from "../../../assets/images/rise.svg";
 import geniallyLogo from "../../../assets/images/genieLogo.svg";
+import AiLogo from "../../../assets/images/Ai.png";
+
 
 
 
@@ -12,6 +14,17 @@ const techLogos = [
   { node: <SiReact />, title: "React", href: "https://react.dev" },
   { node: <SiVuedotjs />, title: "vue.js", href: "https://vuejs.org/" },
   { node: <SiFigma />, title: "figma", href: "https://www.figma.com/" },
+  {
+    node: (
+      <img
+        src={AiLogo}
+        alt="Adobe Illustraitor"
+        style={{ width: "1.2em", height: "1.2em", clipPath: "inset(8% round 20%)" }}
+      />
+    ),
+    title: "Adobe Illustraitor",
+    href: "https://www.adobe.com/il_he/products/illustrator.html"
+  },
   { node: <SiCss3 />, title: "CSS", href: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
    {
     node: (

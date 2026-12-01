@@ -26,7 +26,7 @@ export default function Card(
         <div className='card-bottom'>
             <div className='card-actions'>
               <a href={openProject} className='card-action'  target="_blank"
-                rel="noopener noreferrer">open project</a>
+                rel="noopener noreferrer">view project</a>
              {openGitHub && <a href={openGitHub} className='card-action'
                 target="_blank"
                 rel="noopener noreferrer">open on github</a>}
