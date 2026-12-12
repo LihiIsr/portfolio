@@ -11,7 +11,8 @@ export default function About() {
 היי, אני ליהי:) אני מפצחת, מאפיינת ומפתחת חוויות למידה אינטראקטיביות שהופכות מידע מורכב לברור, נגיש ומעניין.
               </p>
               <p>
-בעזרת כלים כמו Articulate Storyline, Rise ו Genially אני יוצרת פתרונות למידה דיגיטליים שמשלבים עיצוב מחושב ופיתוח עדכני.              </p>
+בעזרת כלים כמו Articulate Storyline, Rise ו־ Genially אני יוצרת פתרונות למידה דיגיטליים שמשלבים עיצוב מחושב ופיתוח עדכני.  
+</p>            
                 {/* <p>
                   Hi! i'm a front-end developer specializing in UI/UX design and interactive web experiences using modern technologies like React and Vue.js.
                 </p>

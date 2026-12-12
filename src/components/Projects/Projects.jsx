@@ -4,7 +4,7 @@ import siteCover from '../../assets/images/machtzavim.jpg';
 import lomdaCover from '../../assets/images/lomda.jpg';
 import lomda2Cover from '../../assets/images/lomda2.jpg';
 import riseCover from '../../assets/images/risePhising.jpg';
-import geniallyCover from '../../assets/images/geniallySafety.jpg';
+import claudeCover from '../../assets/images/safetyGame.png';
 import safetySpec from '../../assets/files/safety-spec.pdf'
 
 
@@ -31,18 +31,32 @@ export default function Cards() {
                 DownloadFile={safetySpec}
               />
                  <Card
-                coverImg={geniallyCover}
+                coverImg={claudeCover}
                 className="card-instance"
                 title="מבקר הבטיחות"
                 text={
                   <>
             
-יחידת מיקרולמידה משחקית ב Genially, שבה הלומדים מזהים מפגעים ומקבלים החלטות בטוחות בעבודה.                  <br/>
+יחידת מיקרולמידה משחקית שפותחה ב־Claude , שבה הלומדים מזהים מפגעים ומקבלים החלטות בטוחות בעבודה.                  <br/>
                                  </>
                 }
                 mostRecent
-                tags={['genially', 'canva', 'gemini', 'chatGPT']}
-                openProject="https://view.genially.com/6a638c692374438654152fc9"
+                tags={['Claude', 'gemini', 'chatGPT']}
+                openProject="https://lihiisr.github.io/office-safety-game/"
+                openGitHub="https://github.com/LihiIsr/office-safety-game"
+          />
+                   <Card
+                coverImg={lomda2Cover}
+                className="card-instance"
+                title="לומדת נגישות"
+                text={
+                  <>
+                    לומדה אינטראקטיבית ב־Storyline שמציגה חסמי נגישות באמצעות מצבים מציאותיים.
+                  </>
+                }
+                
+                tags={['storyline', 'figma','gemini', 'chatGPT', 'claude']}
+                openProject="https://lihiisr.github.io/accessibility-course/story.html"
           />
          <Card
                 coverImg={riseCover}
@@ -50,26 +64,14 @@ export default function Cards() {
                 title="לדוג את הפיש(ינג)"
                 text={
                   <>
-יחידת מיקרולמידה ב Rise לזיהוי ניסיונות פישינג, הבנת הסיכונים ופיתוח הרגלים דיגיטליים בטוחים.                   <br/>
+יחידת מיקרולמידה ב־Rise לזיהוי ניסיונות פישינג, הבנת הסיכונים ופיתוח הרגלים דיגיטליים בטוחים.                   <br/>
                   </>
                 }
                 
                 tags={['rise', 'canva', 'gemini', 'chatGPT']}
                 openProject="https://lihiisr.github.io/phishing-course/#/"
           />
-         <Card
-                coverImg={lomda2Cover}
-                className="card-instance"
-                title="לומדת נגישות"
-                text={
-                  <>
-                    לומדה אינטראקטיבית ב Storyline 360 שמציגה חסמי נגישות באמצעות מצבים מציאותיים.
-                  </>
-                }
-                
-                tags={['storyline', 'figma','gemini', 'chatGPT', 'claude']}
-                openProject="https://lihiisr.github.io/accessibility-course/story.html"
-          />
+
           
               <Card 
               coverImg={siteCover} 
