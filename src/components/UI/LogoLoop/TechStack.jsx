@@ -7,6 +7,10 @@ import { FaHtml5 } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io";
 import { RiNextjsFill } from "react-icons/ri";
 import { FaReact } from "react-icons/fa";
+import { RiGeminiFill } from "react-icons/ri";
+import { RiOpenaiFill } from "react-icons/ri";
+import { BsClaude } from "react-icons/bs";
+
 
 import { useState, useEffect } from 'react';
 
@@ -19,9 +23,13 @@ import AiLogo from "../../../assets/images/Ai.png";
 
 
 const techLogos = [
+  { node:   <BsClaude />, title: "claude", href: "https://claude.com/product/overview" },
+
   { node: <FaReact />, title: "React", href: "https://react.dev" },
   { node: <SiVuedotjs />, title: "vue.js", href: "https://vuejs.org/" },
   { node: <FaFigma />, title: "figma", href: "https://www.figma.com/" },
+  { node: <RiGeminiFill />, title: "gemini", href: "https://gemini.google/overview/" },
+
   {
     node: (
       <img
@@ -45,6 +53,8 @@ const techLogos = [
     title: "Articulate Rise",
     href: "https://articulate.com/360/rise"
   },
+    { node: <RiOpenaiFill />, title: "chatGPT", href: "https://chatgpt.com/overview/" },
+
   { node: <IoLogoJavascript />, title: "javascript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
   { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
   {
