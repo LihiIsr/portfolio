@@ -1,14 +1,5 @@
-
 .image-wrapper{
-  overflow: hidden;
   width: 100%;
-      border-radius: 4% 4% 0 0;
-}
-
-.card-img{
-  width: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
 }
 
 
@@ -22,10 +13,6 @@
 .card-action:hover{
     color: rgb(255, 255, 255);
     color: #5e3f35;
-}
-.card-instance:hover .card-img{
- border-radius:45% 4% 0% 0% ; 
- box-shadow: 0 0 0 2px  #ad9d8d;
 }
 }
 
@@ -89,5 +76,113 @@ font-size: clamp(0.875rem, 0.9vw, 1rem);
 @media (min-width:1800px) {
   .card-instance{
     width: 370px !important;
+  }
+}
+
+/* ---------- the card as a sheet of paper ---------- */
+.cards .card-instance {
+  position: relative;
+  box-sizing: border-box;
+  padding: 12px 12px 8px;
+  border-radius: 2px;
+  -webkit-tap-highlight-color: transparent;
+  /* paper grain */
+  background-color: #f3ecdc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* two more sheets peeking out underneath */
+  box-shadow:
+    0 1px 2px rgba(50, 30, 20, 0.35),
+    4px 4px 0 -1px #e7ddc8,
+    4px 5px 3px -1px rgba(50, 30, 20, 0.3),
+    8px 8px 0 -2px #dbcfb7,
+    10px 14px 20px rgba(40, 22, 14, 0.35);
+  rotate: -1deg;
+  transition: rotate 0.2s ease, translate 0.2s ease;
+}
+
+.cards .card-instance:nth-child(even) {
+  rotate: 1.2deg;
+}
+
+/* a strip of masking tape */
+.cards .card-instance::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 24px;
+  z-index: 3;
+  background: rgba(222, 203, 160, 0.75);
+  box-shadow: 0 1px 2px rgba(50, 30, 20, 0.2);
+  rotate: -3deg;
+  pointer-events: none;
+}
+
+.cards .card-instance:is(:hover, :focus-within, .is-turned) {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+.cards .card-text {
+  align-self: stretch;
+  margin-right: 0;
+}
+
+/* a grid, so every card is as tall as the tallest one */
+.projects {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 320px);
+  grid-auto-rows: 1fr;
+  width: 100%;
+}
+
+@media (min-width: 1800px) {
+  .cards {
+    grid-template-columns: repeat(auto-fill, 370px);
+  }
+}
+
+@media (max-width: 768px) {
+  .cards {
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 320px);
+    justify-content: center;
+    padding-inline: 16px;
+  }
+
+  .cards .card-instance {
+    width: 100%;
+  }
+}
+
+/* ---------- notes moving in a light breeze ---------- */
+@keyframes breeze {
+  0%, 100% { rotate: -1.4deg; }
+  30% { rotate: 1.1deg; }
+  48% { rotate: 0.2deg; }
+  70% { rotate: 1.6deg; }
+  85% { rotate: -0.6deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards .card-instance {
+    transform-origin: 50% 0; /* they hang from the tape */
+    animation: breeze 5s ease-in-out infinite;
+  }
+
+  /* different timing, so they don't move together */
+  .cards .card-instance:nth-child(2n) { animation-duration: 6.2s; animation-delay: -2.1s; }
+  .cards .card-instance:nth-child(3n) { animation-duration: 5.6s; animation-delay: -3.7s; }
+  .cards .card-instance:nth-child(5n) { animation-duration: 6.8s; animation-delay: -1.2s; }
+
+  /* hold still while being looked at */
+  .cards .card-instance:is(:hover, :focus-within, .is-turned) {
+    animation-play-state: paused;
   }
 }

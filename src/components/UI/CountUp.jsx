@@ -26,7 +26,8 @@ export default function CountUp({
     stiffness
   });
 
-  const isInView = useInView(ref, { once: true,amount: 0.6, margin: '0px' });
+  // start only once the number is well inside the screen, not at its bottom edge
+  const isInView = useInView(ref, { once: true, amount: 0.6, margin: '0px 0px -30% 0px' });
 
   const getDecimalPlaces = num => {
     const str = num.toString();

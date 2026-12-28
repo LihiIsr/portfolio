@@ -1,0 +1,656 @@
+diff --git a/package-lock.json b/package-lock.json
+index 6da2039..700722d 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -11,7 +11,8 @@
+         "motion": "^12.38.0",
+         "react": "^19.2.4",
+         "react-dom": "^19.2.4",
+-        "react-icons": "^5.7.0"
++        "react-icons": "^5.7.0",
++        "three": "^0.188.0"
+       },
+       "devDependencies": {
+         "@eslint/js": "^9.39.4",
+@@ -2453,6 +2454,12 @@
+         "node": ">=8"
+       }
+     },
++    "node_modules/three": {
++      "version": "0.188.0",
++      "resolved": "https://registry.npmjs.org/three/-/three-0.188.0.tgz",
++      "integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==",
++      "license": "MIT"
++    },
+     "node_modules/tinyglobby": {
+       "version": "0.2.15",
+       "resolved": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.15.tgz",
+diff --git a/package.json b/package.json
+index 1aa263c..0ce28d0 100644
+--- a/package.json
++++ b/package.json
+@@ -13,7 +13,8 @@
+     "motion": "^12.38.0",
+     "react": "^19.2.4",
+     "react-dom": "^19.2.4",
+-    "react-icons": "^5.7.0"
++    "react-icons": "^5.7.0",
++    "three": "^0.188.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^9.39.4",
+diff --git a/src/Root.jsx b/src/Root.jsx
+new file mode 100644
+index 0000000..3636a9a
+--- /dev/null
++++ b/src/Root.jsx
+@@ -0,0 +1,19 @@
++import { Suspense, lazy } from 'react'
++import { App } from './App.jsx'
++import { projectLinks } from './components/Projects/projectLinks'
++
++// loaded only in the tab that needs it, so three.js doesn't slow the home page
++const Unfold = lazy(() => import('./components/Unfold/Unfold.jsx'))
++
++export default function Root() {
++  const slug = new URLSearchParams(window.location.search).get('open')
++  const project = slug && Object.hasOwn(projectLinks, slug) ? projectLinks[slug] : null
++
++  if (!project) return <App />
++
++  return (
++    <Suspense fallback={null}>
++      <Unfold image={project.coverImg} url={project.openProject} />
++    </Suspense>
++  )
++}
+diff --git a/src/components/Projects/PageCover.css b/src/components/Projects/PageCover.css
+new file mode 100644
+index 0000000..ab35f9f
+--- /dev/null
++++ b/src/components/Projects/PageCover.css
+@@ -0,0 +1,129 @@
++.page {
++  position: relative;
++  width: 100%;
++  perspective: 1100px;
++  perspective-origin: 50% 30%;
++}
++
++.page-sizer {
++  display: block;
++  width: 100%;
++  opacity: 0;
++}
++
++/* the sheet revealed underneath */
++.page-under {
++  position: absolute;
++  inset: 0;
++  display: flex;
++  align-items: center;
++  justify-content: flex-start;
++  padding-left: 8px;
++  font-size: 0.8rem;
++  border-radius: 14px 14px 0 0;
++  background:
++    linear-gradient(to left, rgba(60, 35, 25, 0.35), transparent 45%),
++    repeating-linear-gradient(#f6f0e4 0 21px, #ddd2c0 21px 22px);
++  color: #5e3f35;
++  font-family: var(--regular);
++  font-weight: 700;
++}
++
++.leaf,
++.strip {
++  transform-style: preserve-3d;
++}
++
++.leaf {
++  position: absolute;
++  inset: 0;
++  pointer-events: none;
++}
++
++/* the spine is on the right, as in a Hebrew book */
++.strip {
++  position: absolute;
++  top: 0;
++  right: 100%;
++  width: 100%;
++  height: 100%;
++  transform-origin: right center;
++  transform: rotateY(0deg);
++  transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1);
++  transition-delay: calc(var(--i) * 12ms);
++}
++
++.leaf > .strip {
++  right: 0;
++  width: calc(100% / var(--n));
++}
++
++.face {
++  position: absolute;
++  inset: 0 -0.6px 0 0;
++  backface-visibility: hidden;
++}
++
++.front {
++  background-image: var(--img);
++  background-size: calc(var(--n) * 100%) 100%;
++  background-position: var(--x) 0;
++}
++
++.back {
++  transform: rotateY(180deg);
++  background-color: #e9dfcd;
++}
++
++/* light and shade that change while the page lifts */
++.face::after {
++  content: '';
++  position: absolute;
++  inset: 0;
++  opacity: 0;
++  transition: opacity 0.55s ease;
++}
++
++.front::after {
++  background: rgb(45, 25, 15);
++}
++
++.back::after {
++  background: rgb(120, 90, 60);
++}
++
++/* round only the outer corners */
++.leaf > .strip > .face.front { border-top-right-radius: 14px; }
++.strip:not(:has(.strip)) > .face.front { border-top-left-radius: 14px; }
++.strip:not(:has(.strip)) > .face.back { border-top-right-radius: 14px; }
++
++@media (hover: hover) and (prefers-reduced-motion: no-preference) {
++  .card-instance:hover,
++  .card-instance:focus-within {
++    z-index: 2;
++  }
++
++  /* lift at the spine */
++  .card-instance:hover .leaf > .strip,
++  .card-instance:focus-within .leaf > .strip {
++    transform: rotateY(1deg);
++  }
++
++  /* curl along the page */
++  .card-instance:hover .strip .strip,
++  .card-instance:focus-within .strip .strip {
++    transform: rotateY(calc(var(--i) * 2.1deg));
++    transition-delay: calc((var(--n) - var(--i)) * 18ms);
++  }
++
++  /* darker toward the free edge */
++  .card-instance:hover .front::after,
++  .card-instance:focus-within .front::after {
++    opacity: calc(var(--i) * 0.04);
++  }
++
++  .card-instance:hover .back::after,
++  .card-instance:focus-within .back::after {
++    opacity: calc(0.45 - var(--i) * 0.035);
++  }
++}
+diff --git a/src/components/Projects/PageCover.jsx b/src/components/Projects/PageCover.jsx
+new file mode 100644
+index 0000000..ce15754
+--- /dev/null
++++ b/src/components/Projects/PageCover.jsx
+@@ -0,0 +1,33 @@
++import './PageCover.css';
++
++// The cover is cut into nested vertical strips. Each one bends a little
++// more than its parent, so the page curves like paper.
++const STRIPS = 10;
++
++function Strip({ index }) {
++  if (index >= STRIPS) return null;
++  const x = ((STRIPS - 1 - index) / (STRIPS - 1)) * 100;
++
++  return (
++    <div className="strip" style={{ '--i': index, '--x': `${x}%` }}>
++      <div className="face front" />
++      <div className="face back" />
++      <Strip index={index + 1} />
++    </div>
++  );
++}
++
++export default function PageCover({ src, alt }) {
++  return (
++    <div className="page" style={{ '--img': `url("${src}")`, '--n': STRIPS }}>
++      {/* invisible: gives the page its height and alt text */}
++      <img className="page-sizer" src={src} alt={alt} />
++      <div className="page-under">
++        <span>פתיחה ←</span>
++      </div>
++      <div className="leaf" aria-hidden="true">
++        <Strip index={0} />
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/Projects/ProjectCard.jsx b/src/components/Projects/ProjectCard.jsx
+index ffb3bdd..2602e95 100644
+--- a/src/components/Projects/ProjectCard.jsx
++++ b/src/components/Projects/ProjectCard.jsx
+@@ -1,24 +1,27 @@
+ import Tag from '../UI/Tag'
++import PageCover from './PageCover'
+ 
+ export default function Card(
+-  {title
++  {slug,
++  title
+   ,text,
+   className,
+   mostRecent,
+   coverImg,
+   tags,
+   DownloadFile,
+-  openProject,
+   openGitHub
+ }) {
++  const openPage = `${import.meta.env.BASE_URL}?open=${slug}`;
++
+   return (
+     <div className={className}  
+       onClick={(e) => {
+           if (e.target.closest("a")) return;
+-          window.open(openProject, "_blank");
++          window.open(openPage, "_blank", "noopener");
+         }}  >
+       <div className="image-wrapper">
+-        <img className="card-img" src={coverImg} alt={title} />
++        <PageCover src={coverImg} alt={title} />
+       </div>
+       <div className='card-text'>
+         <h1 className='card-title'>{title}</h1>
+@@ -29,7 +32,7 @@ export default function Card(
+               {DownloadFile && <a className='card-action' href={DownloadFile} download="מסמך אפיון - לומדת בטיחות.pdf">
+     להורדת מסמך האפיון
+   </a>}
+-              <a href={openProject} className='card-action'  target="_blank"
++              <a href={openPage} className='card-action'  target="_blank"
+                 rel="noopener noreferrer">לצפייה בפרוייקט</a>
+              {openGitHub && <a href={openGitHub} className='card-action'
+                 target="_blank"
+diff --git a/src/components/Projects/Projects.css b/src/components/Projects/Projects.css
+index c53948b..4c5425e 100644
+--- a/src/components/Projects/Projects.css
++++ b/src/components/Projects/Projects.css
+@@ -1,14 +1,5 @@
+-
+ .image-wrapper{
+-  overflow: hidden;
+   width: 100%;
+-      border-radius: 4% 4% 0 0;
+-}
+-
+-.card-img{
+-  width: 100%;
+-  object-fit: cover;
+-  transition: transform 0.3s ease;
+ }
+ 
+ 
+@@ -23,10 +14,6 @@
+     color: rgb(255, 255, 255);
+     color: #5e3f35;
+ }
+-.card-instance:hover .card-img{
+- border-radius:45% 4% 0% 0% ; 
+- box-shadow: 0 0 0 2px  #ad9d8d;
+-}
+ }
+ 
+ .card-text{
+diff --git a/src/components/Projects/Projects.jsx b/src/components/Projects/Projects.jsx
+index b69dc9c..8185566 100644
+--- a/src/components/Projects/Projects.jsx
++++ b/src/components/Projects/Projects.jsx
+@@ -1,10 +1,6 @@
+ import  Card  from "./ProjectCard";
+ 
+-import siteCover from '../../assets/images/machtzavim.jpg';
+-import lomdaCover from '../../assets/images/lomda.jpg';
+-import lomda2Cover from '../../assets/images/lomda2.jpg';
+-import riseCover from '../../assets/images/risePhising.jpg';
+-import claudeCover from '../../assets/images/safetyGame.png';
++import { projectLinks } from './projectLinks';
+ import safetySpec from '../../assets/files/safety-spec.pdf'
+ 
+ 
+@@ -15,7 +11,8 @@ export default function Cards() {
+   return (
+       <div className="cards">
+         <Card
+-                coverImg={lomdaCover}
++                slug="safety"
++                {...projectLinks.safety}
+                 className="card-instance"
+                 title="לומדת בטיחות (דמו)"
+                 text={
+@@ -26,12 +23,12 @@ export default function Cards() {
+                   </>
+                 }
+                 tags={['react', 'javascript', 'css', 'figma']}
+-                openProject="https://elearning-safety-benatav.web.app/"
+                 openGitHub="https://github.com/LihiIsr/safety-benatav"
+                 DownloadFile={safetySpec}
+               />
+                  <Card
+-                coverImg={claudeCover}
++                slug="inspector"
++                {...projectLinks.inspector}
+                 className="card-instance"
+                 title="מבקר הבטיחות"
+                 text={
+@@ -42,11 +39,11 @@ export default function Cards() {
+                 }
+                 mostRecent
+                 tags={['Claude', 'gemini', 'chatGPT']}
+-                openProject="https://lihiisr.github.io/office-safety-game/"
+                 openGitHub="https://github.com/LihiIsr/office-safety-game"
+           />
+                    <Card
+-                coverImg={lomda2Cover}
++                slug="accessibility"
++                {...projectLinks.accessibility}
+                 className="card-instance"
+                 title="לומדת נגישות"
+                 text={
+@@ -56,10 +53,10 @@ export default function Cards() {
+                 }
+                 
+                 tags={['storyline', 'figma','gemini', 'chatGPT', 'claude']}
+-                openProject="https://lihiisr.github.io/accessibility-course/story.html"
+           />
+          <Card
+-                coverImg={riseCover}
++                slug="phishing"
++                {...projectLinks.phishing}
+                 className="card-instance"
+                 title="לדוג את הפיש(ינג)"
+                 text={
+@@ -69,17 +66,16 @@ export default function Cards() {
+                 }
+                 
+                 tags={['rise', 'canva', 'gemini', 'chatGPT']}
+-                openProject="https://lihiisr.github.io/phishing-course/#/"
+           />
+ 
+           
+               <Card 
+-              coverImg={siteCover} 
++              slug="machtzavim"
++                {...projectLinks.machtzavim} 
+               className="card-instance" 
+               title="אתר תדמית"
+               text='אתר תדמית ליחידת מחצב״ים בצה״ל, הכולל ממשק ניהול למנהל המערכת (יצירה, צפייה, עדכון ומחיקה) מבוסס Firestore.'
+               tags={['vue', 'javascript', 'css','firestore', 'crud-application']}
+-              openProject="https://machtzavim-site.web.app/"
+               openGitHub="https://github.com/LihiIsr/machtzavim-site-origin"
+                />
+     
+diff --git a/src/components/Projects/projectLinks.js b/src/components/Projects/projectLinks.js
+new file mode 100644
+index 0000000..d76db62
+--- /dev/null
++++ b/src/components/Projects/projectLinks.js
+@@ -0,0 +1,14 @@
++import siteCover from '../../assets/images/machtzavim.jpg';
++import lomdaCover from '../../assets/images/lomda.jpg';
++import lomda2Cover from '../../assets/images/lomda2.jpg';
++import riseCover from '../../assets/images/risePhising.jpg';
++import claudeCover from '../../assets/images/safetyGame.png';
++
++// Only the projects listed here can be opened through ?open=<key>
++export const projectLinks = {
++  safety: { coverImg: lomdaCover, openProject: 'https://elearning-safety-benatav.web.app/' },
++  inspector: { coverImg: claudeCover, openProject: 'https://lihiisr.github.io/office-safety-game/' },
++  accessibility: { coverImg: lomda2Cover, openProject: 'https://lihiisr.github.io/accessibility-course/story.html' },
++  phishing: { coverImg: riseCover, openProject: 'https://lihiisr.github.io/phishing-course/#/' },
++  machtzavim: { coverImg: siteCover, openProject: 'https://machtzavim-site.web.app/' },
++};
+diff --git a/src/components/Unfold/Unfold.css b/src/components/Unfold/Unfold.css
+new file mode 100644
+index 0000000..9d548a0
+--- /dev/null
++++ b/src/components/Unfold/Unfold.css
+@@ -0,0 +1,6 @@
++.unfold {
++  position: fixed;
++  inset: 0;
++  overflow: hidden;
++  background: radial-gradient(circle, #8c7766, #3f2a23);
++}
+diff --git a/src/components/Unfold/Unfold.jsx b/src/components/Unfold/Unfold.jsx
+new file mode 100644
+index 0000000..3a9fa5f
+--- /dev/null
++++ b/src/components/Unfold/Unfold.jsx
+@@ -0,0 +1,198 @@
++import { useEffect, useRef } from 'react';
++import * as THREE from 'three';
++import './Unfold.css';
++
++const DURATION = 1600; // ms
++
++const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
++
++// same "random" numbers every time, so the crumple always looks good
++function seeded(seed) {
++  return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
++}
++
++// Random offsets on a coarse grid. Blending them over flat triangles
++// gives straight, sharp creases like real paper.
++function creases(cells, rand) {
++  const points = Array.from({ length: (cells + 1) ** 2 }, () => [
++    rand() - 0.5,
++    rand() - 0.5,
++    rand() - 0.5,
++  ]);
++  const at = (x, y) => points[y * (cells + 1) + x];
++
++  return (u, v) => {
++    const x = Math.min(u * cells, cells - 1e-6);
++    const y = Math.min(v * cells, cells - 1e-6);
++    const ix = Math.floor(x);
++    const iy = Math.floor(y);
++    let fx = x - ix;
++    let fy = y - iy;
++    let a = at(ix, iy);
++    const b = at(ix + 1, iy);
++    const c = at(ix, iy + 1);
++    if (fx + fy > 1) {
++      a = at(ix + 1, iy + 1);
++      [fx, fy] = [1 - fy, 1 - fx];
++    }
++    return a.map((n, i) => n + (b[i] - n) * fx + (c[i] - n) * fy);
++  };
++}
++
++// cover image printed on a sheet of paper
++function paperTexture(img, aspect) {
++  const canvas = document.createElement('canvas');
++  canvas.width = 1024;
++  canvas.height = Math.round(1024 / aspect);
++  const ctx = canvas.getContext('2d');
++  ctx.fillStyle = '#f4eee1';
++  ctx.fillRect(0, 0, canvas.width, canvas.height);
++
++  const margin = 50;
++  const scale = Math.min(
++    (canvas.width - margin * 2) / img.width,
++    (canvas.height - margin * 2) / img.height,
++  );
++  const w = img.width * scale;
++  const h = img.height * scale;
++  ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
++
++  const rand = seeded(11);
++  for (let i = 0; i < 14000; i++) {
++    ctx.fillStyle = `rgba(90, 70, 50, ${rand() * 0.1})`;
++    ctx.fillRect(rand() * canvas.width, rand() * canvas.height, 2, 2);
++  }
++
++  const texture = new THREE.CanvasTexture(canvas);
++  texture.colorSpace = THREE.SRGBColorSpace;
++  return texture;
++}
++
++export default function Unfold({ image, url }) {
++  const mount = useRef(null);
++
++  useEffect(() => {
++    const go = () => window.location.replace(url);
++
++    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
++      go();
++      return;
++    }
++
++    const el = mount.current;
++    let renderer;
++    try {
++      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
++    } catch {
++      go(); // no WebGL: just open the project
++      return;
++    }
++
++    const width = el.clientWidth;
++    const height = el.clientHeight;
++    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
++    renderer.setSize(width, height);
++    el.appendChild(renderer.domElement);
++
++    const scene = new THREE.Scene();
++    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 50);
++    camera.position.z = 5;
++    const viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(17.5));
++    const viewW = viewH * camera.aspect;
++
++    const sheetW = viewW * 1.02;
++    const sheetH = viewH * 1.02;
++
++    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
++    const sun = new THREE.DirectionalLight(0xffffff, 1.7);
++    sun.position.set(-2, 3, 4);
++    scene.add(sun);
++
++    const geometry = new THREE.PlaneGeometry(sheetW, sheetH, 72, 72).toNonIndexed();
++    const position = geometry.attributes.position;
++    const uv = geometry.attributes.uv;
++    const flat = position.array.slice();
++
++    const rand = seeded(7);
++    const big = creases(4, rand);
++    const small = creases(9, rand);
++    const size = Math.min(sheetW, sheetH);
++    const ball = size * 0.2;
++
++    const crumpled = new Float32Array(flat.length);
++    for (let i = 0; i < position.count; i++) {
++      const u = uv.getX(i);
++      const v = uv.getY(i);
++      const a = big(u, v);
++      const b = small(u, v);
++      crumpled[i * 3] = (u - 0.5) * ball * 1.8 + (a[0] * 1.3 + b[0] * 0.5) * ball;
++      crumpled[i * 3 + 1] = (v - 0.5) * ball * 1.8 + (a[1] * 1.3 + b[1] * 0.5) * ball;
++      crumpled[i * 3 + 2] = (a[2] * 2.2 + b[2] * 0.9) * ball;
++    }
++
++    const material = new THREE.MeshLambertMaterial({
++      side: THREE.DoubleSide,
++      flatShading: true,
++    });
++    const sheet = new THREE.Mesh(geometry, material);
++
++    let frame;
++    let timer;
++    let cancelled = false;
++
++    const draw = (t) => {
++      const e = ease(t);
++      for (let i = 0; i < position.count; i++) {
++        const u = uv.getX(i);
++        const v = uv.getY(i);
++        const j = i * 3;
++        // the middle opens first, the corners follow
++        const late = Math.hypot(u - 0.5, v - 0.5) * 0.35;
++        const k = ease(THREE.MathUtils.clamp(t * 1.25 - late, 0, 1));
++        // faint creases remain, then smooth out
++        const wrinkle = 0.05 * (1 - e) * k;
++        for (let c = 0; c < 3; c++) {
++          position.array[j + c] =
++            crumpled[j + c] +
++            (flat[j + c] - crumpled[j + c]) * k +
++            (c === 2 ? crumpled[j + c] * wrinkle : 0);
++        }
++      }
++      position.needsUpdate = true;
++      sheet.rotation.set((1 - e) * 0.5, (1 - e) * -0.9, (1 - e) * 0.6);
++      renderer.render(scene, camera);
++    };
++
++    const img = new Image();
++    img.onload = () => {
++      if (cancelled) return;
++      material.map = paperTexture(img, sheetW / sheetH);
++      scene.add(sheet);
++
++      let start;
++      const tick = (now) => {
++        start ??= now;
++        const t = Math.min((now - start) / DURATION, 1);
++        draw(t);
++        if (t < 1) frame = requestAnimationFrame(tick);
++        else timer = setTimeout(go, 200);
++      };
++      frame = requestAnimationFrame(tick);
++    };
++    img.onerror = go;
++    img.src = image;
++
++    return () => {
++      cancelled = true;
++      cancelAnimationFrame(frame);
++      clearTimeout(timer);
++      geometry.dispose();
++      material.map?.dispose();
++      material.dispose();
++      renderer.dispose();
++      renderer.domElement.remove();
++    };
++  }, [image, url]);
++
++  return <div ref={mount} className="unfold" aria-label="טוען את הפרוייקט" />;
++}
+diff --git a/src/main.jsx b/src/main.jsx
+index e2d95ec..48a8fcf 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -1,10 +1,10 @@
+ import { StrictMode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import './index.css'
+-import {App} from './App.jsx'
++import Root from './Root.jsx'
+ 
+ createRoot(document.getElementById('root')).render(
+   <StrictMode>
+-    <App />
++    <Root />
+   </StrictMode>,
+ )

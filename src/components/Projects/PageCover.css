@@ -1,0 +1,189 @@
+.page {
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+  perspective-origin: 50% 30%;
+}
+
+.page-sizer {
+  display: block;
+  width: 100%;
+  /* shown at rest, so no seams between the strips */
+  transition: opacity 0s 0.4s;
+}
+
+/* the sheet revealed underneath */
+.page-under {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 7px;
+  direction: rtl;
+  justify-content: flex-end;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border-radius: 2px;
+  background:
+    linear-gradient(to left, rgba(60, 35, 25, 0.35), transparent 45%),
+    repeating-linear-gradient(#f6f0e4 0 21px, #ddd2c0 21px 22px);
+  color: #5e3f35;
+  font-family: var(--regular);
+  font-weight: 700;
+}
+
+.leaf,
+.strip {
+  transform-style: preserve-3d;
+}
+
+.leaf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+
+/* the spine is on the right, as in a Hebrew book */
+.strip {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 100%;
+  height: 100%;
+  transform-origin: right center;
+  transform: rotateY(0deg);
+  transition: transform 0.3s cubic-bezier(0.3, 0.1, 0.2, 1);
+  transition-delay: calc(var(--i) * 4ms);
+}
+
+.leaf > .strip {
+  right: 0;
+  width: calc(100% / var(--n));
+}
+
+.face {
+  position: absolute;
+  inset: 0 -0.6px 0 0;
+  backface-visibility: hidden;
+}
+
+.front {
+  background-image: var(--img);
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: var(--x) 0;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background-color: #e9dfcd;
+}
+
+/* light and shade that change while the page lifts */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.front::after {
+  background: rgb(45, 25, 15);
+}
+
+.back::after {
+  background: rgb(120, 90, 60);
+}
+
+/* round only the outer corners */
+.leaf > .strip > .face.front { border-top-right-radius: 2px; }
+.strip:not(:has(.strip)) > .face.front { border-top-left-radius: 2px; }
+.strip:not(:has(.strip)) > .face.back { border-top-right-radius: 2px; }
+
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-hover { display: none; }
+  .hint-touch { display: inline; }
+}
+
+/* mouse: turn on hover or keyboard focus */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cards .card-instance:is(:hover, :focus-within) {
+    z-index: 2;
+  }
+
+  .cards .card-instance:is(:hover, :focus-within) .page-sizer {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .cards .card-instance:is(:hover, :focus-within) :is(.page-under, .leaf) {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* lift at the spine */
+  .cards .card-instance:is(:hover, :focus-within) .leaf > .strip {
+    transform: rotateY(1deg);
+  }
+
+  /* curl along the page, more toward the free edge */
+  .cards .card-instance:is(:hover, :focus-within) .strip .strip {
+    transform: rotateY(calc(var(--i) * 2.1deg));
+    transition-delay: calc((var(--n) - var(--i)) * 6ms);
+  }
+
+  /* darker toward the free edge */
+  .cards .card-instance:is(:hover, :focus-within) .front::after {
+    opacity: calc(var(--i) * 0.04);
+  }
+
+  .cards .card-instance:is(:hover, :focus-within) .back::after {
+    opacity: calc(0.45 - var(--i) * 0.035);
+  }
+}
+
+/* touch: turn on the first tap */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .cards .card-instance.is-turned {
+    z-index: 2;
+  }
+
+  .cards .card-instance.is-turned .page-sizer {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .cards .card-instance.is-turned :is(.page-under, .leaf) {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* lift at the spine */
+  .cards .card-instance.is-turned .leaf > .strip {
+    transform: rotateY(1deg);
+  }
+
+  /* curl along the page, more toward the free edge */
+  .cards .card-instance.is-turned .strip .strip {
+    transform: rotateY(calc(var(--i) * 2.1deg));
+    transition-delay: calc((var(--n) - var(--i)) * 6ms);
+  }
+
+  /* darker toward the free edge */
+  .cards .card-instance.is-turned .front::after {
+    opacity: calc(var(--i) * 0.04);
+  }
+
+  .cards .card-instance.is-turned .back::after {
+    opacity: calc(0.45 - var(--i) * 0.035);
+  }
+}

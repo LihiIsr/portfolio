@@ -1,10 +1,6 @@
 import  Card  from "./ProjectCard";
 
-import siteCover from '../../assets/images/machtzavim.jpg';
-import lomdaCover from '../../assets/images/lomda.jpg';
-import lomda2Cover from '../../assets/images/lomda2.jpg';
-import riseCover from '../../assets/images/risePhising.jpg';
-import claudeCover from '../../assets/images/safetyGame.png';
+import { projectLinks } from './projectLinks';
 import safetySpec from '../../assets/files/safety-spec.pdf'
 
 
@@ -15,7 +11,7 @@ export default function Cards() {
   return (
       <div className="cards">
         <Card
-                coverImg={lomdaCover}
+                {...projectLinks.safety}
                 className="card-instance"
                 title="לומדת בטיחות (דמו)"
                 text={
@@ -26,12 +22,11 @@ export default function Cards() {
                   </>
                 }
                 tags={['react', 'javascript', 'css', 'figma']}
-                openProject="https://elearning-safety-benatav.web.app/"
                 openGitHub="https://github.com/LihiIsr/safety-benatav"
                 DownloadFile={safetySpec}
               />
                  <Card
-                coverImg={claudeCover}
+                {...projectLinks.inspector}
                 className="card-instance"
                 title="מבקר הבטיחות"
                 text={
@@ -42,11 +37,10 @@ export default function Cards() {
                 }
                 mostRecent
                 tags={['Claude', 'gemini', 'chatGPT']}
-                openProject="https://lihiisr.github.io/office-safety-game/"
                 openGitHub="https://github.com/LihiIsr/office-safety-game"
           />
                    <Card
-                coverImg={lomda2Cover}
+                {...projectLinks.accessibility}
                 className="card-instance"
                 title="לומדת נגישות"
                 text={
@@ -56,10 +50,9 @@ export default function Cards() {
                 }
                 
                 tags={['storyline', 'figma','gemini', 'chatGPT', 'claude']}
-                openProject="https://lihiisr.github.io/accessibility-course/story.html"
           />
          <Card
-                coverImg={riseCover}
+                {...projectLinks.phishing}
                 className="card-instance"
                 title="לדוג את הפיש(ינג)"
                 text={
@@ -69,17 +62,15 @@ export default function Cards() {
                 }
                 
                 tags={['rise', 'canva', 'gemini', 'chatGPT']}
-                openProject="https://lihiisr.github.io/phishing-course/#/"
           />
 
           
               <Card 
-              coverImg={siteCover} 
+                {...projectLinks.machtzavim} 
               className="card-instance" 
               title="אתר תדמית"
               text='אתר תדמית ליחידת מחצב״ים בצה״ל, הכולל ממשק ניהול למנהל המערכת (יצירה, צפייה, עדכון ומחיקה) מבוסס Firestore.'
               tags={['vue', 'javascript', 'css','firestore', 'crud-application']}
-              openProject="https://machtzavim-site.web.app/"
               openGitHub="https://github.com/LihiIsr/machtzavim-site-origin"
                />
     

@@ -1,0 +1,7 @@
+.unfold {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: radial-gradient(circle, #8c7766, #3f2a23);
+}

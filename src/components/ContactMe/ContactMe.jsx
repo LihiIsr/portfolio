@@ -1,6 +1,4 @@
-import { FaLinkedin } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaLinkedinIn, FaRegEnvelope, FaWhatsapp } from "react-icons/fa6";
 import CustomHeader from '../UI/CustomHeader';
 import seatedCharacterSrc from '../../assets/images/contactAnim.webp';
 import './contactMe.css'
@@ -15,15 +13,14 @@ export default function ContactMe({className}) {
                 <p className="characterText">מחכה לשמוע מכם :)</p>
 
                 <div className='contact-icons'>
-                  <a href="https://www.linkedin.com/in/israeli-lihi/" target='_blank'   rel="noopener noreferrer">
-                      <FaLinkedin className='contact-icon' />
+                  <a className="contact-note" href="https://www.linkedin.com/in/israeli-lihi/" target='_blank' rel="noopener noreferrer" aria-label="LinkedIn">
+                      <FaLinkedinIn className='contact-icon' />
                   </a>
-                  <a href="mailto:lihiisr@gmail.com">
-                      <MdEmail className='contact-icon'/>
+                  <a className="contact-note" href="mailto:lihiisr@gmail.com" aria-label="אימייל">
+                      <FaRegEnvelope className='contact-icon'/>
                   </a>
-                  <a href="https://wa.me/972502119663" target="_blank" rel="noopener noreferrer">
+                  <a className="contact-note" href="https://wa.me/972502119663" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                       <FaWhatsapp className='contact-icon'/>
-
                   </a>
                 </div>
               </div>
