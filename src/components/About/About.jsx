@@ -19,8 +19,13 @@ export default function About() {
                 <p>
                 I'm focused on clean design, responsive interfaces, and thoughtful user experiences.
                 </p> */}
+                <div className="cookie-row">
                 <p className="cookie-text">
 החתולה המתוקה שלי, קוקי, מעריכה את ביקורכם באתר :)                </p>
+                  {/* phones only: Cookie floats beside her sentence */}
+                  <img className="cookie-inline" src={cookieSrc} alt='cookie the kitten'/>
+                </div>
+
 
           <div className='actions'>
             <div className="frame">

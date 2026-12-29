@@ -1,0 +1,77 @@
+.stamp-loop {
+  position: relative;
+  width: 100%;
+  height: calc(var(--size) * 1.25 + 80px);
+  overflow: hidden;
+}
+
+.stamp-string {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #5e3f35;
+  stroke-width: 2;
+}
+
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.18);
+  text-decoration: none;
+  /* the shadow is here so the holes don't cut it off */
+  filter: drop-shadow(3px 5px 4px rgba(40, 22, 14, 0.35));
+}
+
+/* cream paper with perforated edges */
+.stamp-paper {
+  --hole: calc(var(--size) / 22);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--hole) * 2);
+  background: #eadfc6;
+  color: #5e3f35;
+  /* a solid middle, plus a row of holes along the edges */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(var(--hole), #0000 96%, #000) round
+    calc(var(--hole) * -1.5) calc(var(--hole) * -1.5) /
+    calc(var(--hole) * 3) calc(var(--hole) * 3);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(var(--hole), #0000 96%, #000) round
+    calc(var(--hole) * -1.5) calc(var(--hole) * -1.5) /
+    calc(var(--hole) * 3) calc(var(--hole) * 3);
+  transition: scale 0.2s ease;
+}
+
+.stamp:is(:hover, :focus-visible) .stamp-paper {
+  scale: 1.1;
+}
+
+.stamp-icon {
+  display: flex;
+  font-size: calc(var(--size) * 0.42);
+  line-height: 1;
+}
+
+.stamp-name {
+  font-family: var(--regular);
+  font-size: calc(var(--size) * 0.11);
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* the Rise logo is very pale, so print it in ink */
+.stamp-icon img[alt="Articulate Rise"] {
+  filter: brightness(0) sepia(1) opacity(0.75);
+}

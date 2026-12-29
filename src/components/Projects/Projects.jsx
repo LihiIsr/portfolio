@@ -10,21 +10,7 @@ import './Projects.css'
 export default function Cards() {
   return (
       <div className="cards">
-        <Card
-                {...projectLinks.safety}
-                className="card-instance"
-                title="לומדת בטיחות (דמו)"
-                text={
-                  <>
-                    לומדת בטיחות ארגונית שפותחה כדמו בשיתוף לקוח, לעובדים חדשים ולרענון.
-                    <br />
-                  כוללת מפה אינטראקטיבית של המבנה, נעילת התקדמות ושמירתה.
-                  </>
-                }
-                tags={['react', 'javascript', 'css', 'figma']}
-                openGitHub="https://github.com/LihiIsr/safety-benatav"
-                DownloadFile={safetySpec}
-              />
+
                  <Card
                 {...projectLinks.inspector}
                 className="card-instance"
@@ -51,6 +37,21 @@ export default function Cards() {
                 
                 tags={['storyline', 'figma','gemini', 'chatGPT', 'claude']}
           />
+                  <Card
+                {...projectLinks.safety}
+                className="card-instance"
+                title="לומדת בטיחות (דמו)"
+                text={
+                  <>
+                    לומדת בטיחות ארגונית שפותחה כדמו בשיתוף לקוח, לעובדים חדשים ולרענון.
+                    <br />
+                  כוללת מפה אינטראקטיבית של המבנה, נעילת התקדמות ושמירתה.
+                  </>
+                }
+                tags={['react', 'javascript', 'css', 'figma']}
+                openGitHub="https://github.com/LihiIsr/safety-benatav"
+                DownloadFile={safetySpec}
+              />
          <Card
                 {...projectLinks.phishing}
                 className="card-instance"

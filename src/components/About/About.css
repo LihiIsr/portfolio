@@ -201,3 +201,145 @@ position: relative;
   }
 
 }
+.cookie-inline {
+  display: none;
+}
+
+/* ---------- tablets: same layout as laptops, with room by her finger ---------- */
+@media (min-width: 769px) and (max-width: 1044px) {
+  .hero .character {
+    width: 40vw !important;
+    right: 0 !important;
+  }
+
+  .hero .cookie {
+    width: 100px;
+  }
+}
+
+/* ---------- 768px and down: text on top, then the character pointing at the buttons ---------- */
+@media (max-width: 768px) {
+  .hero {
+    --w: 42vw;                         /* width of the character */
+    --finger: calc(var(--w) * 0.182);  /* height of her fingertip */
+    --space: 40px;                     /* between her finger and the buttons */
+    flex-direction: column;
+    gap: 0 !important;
+    overflow: hidden;
+    padding-bottom: calc(var(--w) * 1.21);
+  }
+
+  /* static, so the buttons are placed relative to the whole brown box */
+  .hero .about {
+    position: static;
+    z-index: 3;
+    box-sizing: border-box;
+    width: 100%;
+    gap: 12px !important;
+    padding: 24px 20px 0 !important;
+    font-size: clamp(1rem, 4.4vw, 1.25rem);
+    line-height: 1.45;
+  }
+
+  .hero .cookie-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero .cookie-text {
+    flex: 1;
+    font-size: 1.05em;
+    padding-top: 0 !important;
+  }
+
+  .hero .cookie-inline {
+    display: block;
+    width: clamp(62px, 19vw, 100px);
+    animation: floatCircle 5s ease-in-out infinite;
+  }
+
+  .hero .float-wrapper {
+    display: none;
+  }
+
+  .hero .character {
+    width: var(--w) !important;
+    right: 0 !important;
+  }
+
+  /* side by side, level with her fingertip */
+  .hero .actions {
+    position: absolute;
+    right: calc(var(--w) * 0.81 + var(--space));
+    bottom: calc(var(--finger) - 20px);
+    gap: 20px;
+    padding: 0 !important;
+  }
+
+  .hero .frame {
+    height: 40px;
+  }
+
+  .hero .let-s-talk {
+    font-size: 1.5rem;
+    margin: 0 0.7em;
+  }
+
+  .hero .download-text {
+    font-size: 0.95rem;
+    line-height: 20px;
+  }
+}
+
+/* ---------- phones: no room side by side, so one under the other ---------- */
+@media (max-width: 599px) {
+  .hero {
+    --w: 60vw;
+    --space: 20px;
+  }
+
+  .hero .actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    bottom: calc(var(--finger) - 40px);
+  }
+
+  .hero .frame {
+    height: 36px;
+  }
+
+  .hero .let-s-talk {
+    font-size: 1.3rem;
+  }
+
+  .hero .download-text {
+    font-size: 0.85rem;
+    line-height: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    --space: 14px;
+  }
+
+  .hero .actions {
+    gap: 2px;
+    bottom: 2px;
+  }
+
+  .hero .frame {
+    height: 30px;
+  }
+
+  .hero .let-s-talk {
+    font-size: 1.1rem;
+  }
+
+  .hero .download-text {
+    font-size: 0.72rem;
+    line-height: 16px;
+  }
+}

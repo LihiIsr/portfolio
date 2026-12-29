@@ -1,4 +1,4 @@
-import LogoLoop from './LogoLoop';
+import StampLoop from './StampLoop';
 import { SiVuedotjs, SiTailwindcss,} from 'react-icons/si'
   import { FaFigma, FaCss3Alt } from 'react-icons/fa';
 import { IoLogoFirebase } from "react-icons/io5";
@@ -34,11 +34,11 @@ const techLogos = [
     node: (
       <img
         src={AiLogo}
-        alt="Adobe Illustraitor"
+        alt="Adobe Illustrator"
         style={{ width: "1.2em", height: "1.2em", clipPath: "inset(8% round 20%)" }}
       />
     ),
-    title: "Adobe Illustraitor",
+    title: "Adobe Illustrator",
     href: "https://www.adobe.com/il_he/products/illustrator.html"
   },
   { node: <FaCss3Alt />, title: "CSS", href: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
@@ -100,19 +100,10 @@ useEffect(() => {
 }, []);
 
   return (
-     <div className="logo-loop-container">
-      <LogoLoop
-        logos={techLogos}
-        speed={80}
-        direction="left"
-        logoHeight={isMobile ? 40 : 60}
-        gap={60}
-        hoverSpeed={0}
-        scaleOnHover
-        fadeOut
-        fadeOutColor="#ffffff1b"
-        ariaLabel="Technology partners"
-      />
-    </div>
+    <StampLoop
+      items={techLogos}
+      spacing={isMobile ? 96 : 140}
+      ariaLabel="כלים וטכנולוגיות"
+    />
   )
 }
