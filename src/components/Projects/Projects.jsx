@@ -21,9 +21,23 @@ export default function Cards() {
 יחידת מיקרולמידה משחקית שפותחה ב־Claude , שבה הלומדים מזהים מפגעים ומקבלים החלטות בטוחות בעבודה.                  <br/>
                                  </>
                 }
-                mostRecent
+                
                 tags={['Claude', 'gemini', 'chatGPT']}
                 openGitHub="https://github.com/LihiIsr/office-safety-game"
+          />
+          <Card
+                {...projectLinks.generator}
+                className="card-instance"
+                title="מחולל משחקון נכון/לא נכון"
+                text={
+                  <>
+אתר עזר שפותח ב־Claude, המאפשר למדריכים ליצור ולעצב משחקוני נכון/לא נכון בקלות, ללא צורך בידע קודם בפיתוח,
+<br />
+ ולהפיץ אותם למשתמשים באמצעות קישור.
+                                 </>
+                }
+                mostRecent
+                tags={['Claude']}
           />
                    <Card
                 {...projectLinks.accessibility}
